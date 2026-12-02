@@ -61,7 +61,7 @@
         <div class="sr-card">
             <div class="sr-label">Gross profit</div>
             <div class="sr-value">{{ $money($summary['gp']) }}</div>
-            <div class="sr-sub">{{ $pct($summary['gp_percent']) }} GP</div>
+            <div class="sr-sub">{{ $pct($summary['gp_percent']) }} markup</div>
         </div>
         <div class="sr-card">
             <div class="sr-label">Commission</div>
@@ -92,7 +92,7 @@
             <table class="sr-table">
                 <thead><tr>
                     <th>Sales person</th><th class="num">Orders</th><th class="num">Sales</th><th style="width:18%"></th>
-                    <th class="num">GP</th><th class="num">GP %</th><th class="num">Commission</th><th class="num">Quotes</th><th class="num">Win rate</th><th class="num">vs target</th>
+                    <th class="num">GP</th><th class="num">Markup %</th><th class="num">Commission</th><th class="num">Quotes</th><th class="num">Win rate</th><th class="num">vs target</th>
                 </tr></thead>
                 <tbody>
                 @forelse ($byRep as $row)
@@ -120,7 +120,7 @@
     <x-filament::section heading="By month">
         @php($maxMonth = max(1, $byMonth->max('sales') ?? 1))
         <table class="sr-table">
-            <thead><tr><th>Month</th><th class="num">Orders</th><th class="num">Sales</th><th style="width:30%"></th><th class="num">GP</th><th class="num">GP %</th><th class="num">Quotes</th></tr></thead>
+            <thead><tr><th>Month</th><th class="num">Orders</th><th class="num">Sales</th><th style="width:30%"></th><th class="num">GP</th><th class="num">Markup %</th><th class="num">Quotes</th></tr></thead>
             <tbody>
             @foreach ($byMonth as $row)
                 <tr>
@@ -140,7 +140,7 @@
     <div style="display:grid; gap:1.5rem; grid-template-columns:repeat(auto-fit,minmax(420px,1fr))">
         <x-filament::section heading="Top customers">
             <table class="sr-table">
-                <thead><tr><th>Customer</th><th class="num">Orders</th><th class="num">Sales</th><th class="num">GP %</th></tr></thead>
+                <thead><tr><th>Customer</th><th class="num">Orders</th><th class="num">Sales</th><th class="num">Markup %</th></tr></thead>
                 <tbody>
                 @forelse ($customers as $row)
                     <tr><td>{{ $row['customer'] }}</td><td class="num">{{ $row['orders'] }}</td><td class="num">{{ $money($row['sales']) }}</td><td class="num">{{ $pct($row['gp_percent']) }}</td></tr>
@@ -153,7 +153,7 @@
 
         <x-filament::section heading="Products vs services">
             <table class="sr-table">
-                <thead><tr><th>Line type</th><th class="num">Lines</th><th class="num">Sales</th><th class="num">GP</th><th class="num">GP %</th></tr></thead>
+                <thead><tr><th>Line type</th><th class="num">Lines</th><th class="num">Sales</th><th class="num">GP</th><th class="num">Markup %</th></tr></thead>
                 <tbody>
                 @forelse ($lineTypes as $row)
                     <tr><td>{{ $row['type'] }}</td><td class="num">{{ $row['lines'] }}</td><td class="num">{{ $money($row['sales']) }}</td><td class="num">{{ $money($row['gp']) }}</td><td class="num">{{ $pct($row['gp_percent']) }}</td></tr>

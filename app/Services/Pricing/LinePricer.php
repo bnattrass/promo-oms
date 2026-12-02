@@ -13,7 +13,9 @@ namespace App\Services\Pricing;
  *
  * Costs:  branding unit cost = sum(price x placements), setup = sum(setup x placements)
  *         total cost = (unit cost + branding unit cost) x qty + setup + extra
- * Sell:   cost / (1 - GP%); setups are priced as their own amount when shown separately.
+ * Sell:   total cost x (1 + markup%), divided by quantity: the unit sell price always
+ *         includes branding and setup (all-in). gp_percent is the markup on cost.
+ *         e.g. 1000 x (4.36 + 1.37) + 637 setup = 6 367 cost; x 1.20 = 7 640.40 -> R7.64 each.
  */
 class LinePricer
 {
@@ -24,7 +26,7 @@ class LinePricer
         $qty = max(1, (int) ($line['quantity'] ?? 1));
         $unitCost = (float) ($line['unit_cost'] ?? 0);
         $extraCost = (float) ($line['extra_cost'] ?? 0);
-        $gp = min(95, max(0, (float) ($line['gp_percent'] ?? 0))) / 100;
+        $markup = max(0, (float) ($line['gp_percent'] ?? 0)) / 100;
         $commissionPct = (float) ($line['commission_percent'] ?? 0);
 
         $brandingUnit = 0.0;
@@ -67,18 +69,14 @@ class LinePricer
 
         $variableCost = ($unitCost + $brandingUnit) * $qty + $extraCost;
         $totalCost = round($variableCost + $setup, 2);
-        $divisor = 1 - $gp;
 
+        // Setup is always built into the unit price; $setupSeparately is kept for callers but ignored.
         if (filled($line['unit_price_override'] ?? null)) {
             $unitPrice = round((float) $line['unit_price_override'], 2);
-            $setupPrice = $setupSeparately ? round($setup / $divisor, 2) : 0.0;
-        } elseif ($setupSeparately) {
-            $unitPrice = round($variableCost / $divisor / $qty, 2);
-            $setupPrice = round($setup / $divisor, 2);
         } else {
-            $unitPrice = round(($variableCost + $setup) / $divisor / $qty, 2);
-            $setupPrice = 0.0;
+            $unitPrice = round($totalCost * (1 + $markup) / $qty, 2);
         }
+        $setupPrice = 0.0;
 
         $lineTotal = round($unitPrice * $qty + $setupPrice, 2);
         $gpAmount = round($lineTotal - $totalCost, 2);
@@ -89,7 +87,7 @@ class LinePricer
             'branding_unit_cost' => round($brandingUnit, 4),
             'setup_cost' => round($setup, 2),
             'total_cost' => $totalCost,
-            'gp_percent' => $lineTotal > 0 ? round($gpAmount / $lineTotal * 100, 2) : 0,
+            'gp_percent' => $totalCost > 0 ? round($gpAmount / $totalCost * 100, 2) : 0,
             'unit_price' => $unitPrice,
             'setup_price' => $setupPrice,
             'line_total' => $lineTotal,

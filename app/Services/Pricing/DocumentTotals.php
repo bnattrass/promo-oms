@@ -38,7 +38,7 @@ class DocumentTotals
             'vat_total' => round($vat, 2),
             'total' => round($subtotal + $vat, 2),
             'gp_amount' => round($gp, 2),
-            'gp_percent' => $subtotal > 0 ? round($gp / $subtotal * 100, 2) : 0,
+            'gp_percent' => $cost > 0 ? round($gp / $cost * 100, 2) : 0, // markup on cost
             'commission_total' => round($commission, 2),
         ])->save();
     }

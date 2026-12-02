@@ -45,7 +45,7 @@ class EditCompanyProfile extends EditTenantProfile
                 TextInput::make('purchase_order_next_number')->label('Next PO number')->integer()->minValue(1),
                 TextInput::make('document_number_digits')->label('Digits in numbers')->integer()->minValue(1)->maxValue(10)->default(5)
                     ->helperText('5 gives QT00042, 4 gives QT0042'),
-                TextInput::make('default_gp_percent')->label('Default GP %')->numeric()->suffix('%')->required(),
+                TextInput::make('default_gp_percent')->label('Default markup % (on cost)')->numeric()->suffix('%')->required(),
                 TextInput::make('vat_percent')->label('VAT %')->numeric()->suffix('%')->required(),
                 Grid::make(2)->schema([
                     TextInput::make('quote_valid_days')->numeric()->suffix('days'),

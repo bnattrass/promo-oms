@@ -89,10 +89,10 @@ class EditQuote extends EditRecord
 
             ActionGroup::make([
                 Action::make('applyGp')
-                    ->label('Set GP % on all lines')
+                    ->label('Set markup % on all lines')
                     ->icon(Heroicon::OutlinedCurrencyDollar)
                     ->visible(fn () => $this->record->status->isEditable())
-                    ->schema([TextInput::make('gp_percent')->label('GP %')->numeric()->suffix('%')->required()->default(fn () => $this->record->company->default_gp_percent)])
+                    ->schema([TextInput::make('gp_percent')->label('Markup % (on cost)')->numeric()->suffix('%')->required()->default(fn () => $this->record->company->default_gp_percent)])
                     ->action(function (array $data) {
                         app(DocumentTotals::class)->applyGpToAllLines($this->record, (float) $data['gp_percent']);
                         $this->refreshTotals();
@@ -104,7 +104,7 @@ class EditQuote extends EditRecord
                     ->icon(Heroicon::OutlinedArrowPath)
                     ->visible(fn () => $this->record->status->isEditable())
                     ->requiresConfirmation()
-                    ->modalDescription('Updates each catalogue line to the current supplier cost and branding prices, keeping the GP %.')
+                    ->modalDescription('Updates each catalogue line to the current supplier cost and branding prices, keeping the markup %.')
                     ->action(function () {
                         foreach ($this->record->lines()->with('variant')->get() as $line) {
                             if ($line->variant?->cost_price !== null) {

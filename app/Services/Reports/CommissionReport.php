@@ -71,7 +71,7 @@ class CommissionReport
                 'orders' => (int) ($p->orders ?? 0),
                 'sales' => $sales,
                 'gp' => $gp,
-                'gp_percent' => $sales > 0 ? $gp / $sales * 100 : 0,
+                'gp_percent' => ($sales - $gp) > 0 ? $gp / ($sales - $gp) * 100 : 0,
                 'commission' => (float) ($p->commission ?? 0),
                 'commission_rate' => (float) $rep->commission_percent,
                 'target' => $target,

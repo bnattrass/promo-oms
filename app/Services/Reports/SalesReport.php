@@ -78,7 +78,7 @@ class SalesReport
         return [
             'sales' => $sales,
             'gp' => $gp,
-            'gp_percent' => $sales > 0 ? $gp / $sales * 100 : 0,
+            'gp_percent' => ($sales - $gp) > 0 ? $gp / ($sales - $gp) * 100 : 0,
             'commission' => (float) $o->sum('commission_total'),
             'orders' => $o->count(),
             'average_order' => $o->count() ? $sales / $o->count() : 0,
@@ -125,7 +125,7 @@ class SalesReport
                     'orders' => $orders->count(),
                     'sales' => $sales,
                     'gp' => $gp,
-                    'gp_percent' => $sales > 0 ? $gp / $sales * 100 : 0,
+                    'gp_percent' => ($sales - $gp) > 0 ? $gp / ($sales - $gp) * 100 : 0,
                     'commission' => (float) $orders->sum('commission_total'),
                     'quotes' => $repQuotes->count(),
                     'win_rate' => $decided ? $repQuotes->where('status', QuoteStatus::Converted)->count() / $decided * 100 : null,
@@ -152,7 +152,7 @@ class SalesReport
                 'orders' => $o->count(),
                 'sales' => $sales,
                 'gp' => $gp,
-                'gp_percent' => $sales > 0 ? $gp / $sales * 100 : 0,
+                'gp_percent' => ($sales - $gp) > 0 ? $gp / ($sales - $gp) * 100 : 0,
                 'quotes' => $quotes->get($key, collect())->count(),
             ];
         });
@@ -169,7 +169,7 @@ class SalesReport
                 'orders' => $orders->count(),
                 'sales' => $sales,
                 'gp' => $gp,
-                'gp_percent' => $sales > 0 ? $gp / $sales * 100 : 0,
+                'gp_percent' => ($sales - $gp) > 0 ? $gp / ($sales - $gp) * 100 : 0,
             ];
         })->sortByDesc('sales')->take($limit)->values();
     }
@@ -190,7 +190,7 @@ class SalesReport
                 'lines' => $group->count(),
                 'sales' => $sales,
                 'gp' => $gp,
-                'gp_percent' => $sales > 0 ? $gp / $sales * 100 : 0,
+                'gp_percent' => ($sales - $gp) > 0 ? $gp / ($sales - $gp) * 100 : 0,
             ];
         })->sortByDesc('sales')->values();
     }
@@ -205,7 +205,7 @@ class SalesReport
     /** Flat rows for CSV export: one row per sales order. */
     public function csvRows(): array
     {
-        $rows = [['Order', 'Order date', 'Invoice', 'Invoice date', 'Customer', 'Sales rep', 'Status', 'Sales ex VAT', 'Cost', 'GP', 'GP %', 'Commission', 'Total incl VAT']];
+        $rows = [['Order', 'Order date', 'Invoice', 'Invoice date', 'Customer', 'Sales rep', 'Status', 'Sales ex VAT', 'Cost', 'GP', 'Markup %', 'Commission', 'Total incl VAT']];
         foreach ($this->orders()->sortBy(fn ($o) => $o->salesDate()) as $o) {
             $rows[] = [
                 $o->number, $o->order_date->format('Y-m-d'), $o->invoice_number, $o->invoice_date?->format('Y-m-d'), $o->customer?->name, $o->salesRep?->name ?? 'Unassigned',

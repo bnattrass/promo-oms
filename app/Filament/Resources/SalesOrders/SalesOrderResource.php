@@ -137,7 +137,7 @@ class SalesOrderResource extends Resource
                 TextColumn::make('subtotal')->label('Sell ex VAT')->formatStateUsing(Money::formatter())->alignEnd()->sortable(),
                 TextColumn::make('gp_amount')->label('GP')->formatStateUsing(Money::formatter())->alignEnd()->sortable()
                     ->description(fn (SalesOrder $record) => number_format((float) $record->gp_percent, 1).'%')
-                    ->color(fn (SalesOrder $record) => $record->gp_percent < 20 ? 'danger' : ($record->gp_percent < 30 ? 'warning' : 'success')),
+                    ->color(fn (SalesOrder $record) => $record->gp_percent < 15 ? 'danger' : ($record->gp_percent < 20 ? 'warning' : 'success')),
                 TextColumn::make('salesRep.name')->label('Rep')->toggleable(),
                 // Off by default - switch on with the columns icon
                 TextColumn::make('reference')->limit(30)->searchable()->toggleable(isToggledHiddenByDefault: true),

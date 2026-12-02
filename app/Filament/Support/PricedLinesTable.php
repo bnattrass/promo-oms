@@ -54,10 +54,10 @@ class PricedLinesTable
                         $after();
                     }),
                 TextColumn::make('total_cost')->label('Cost')->formatStateUsing($rand)->alignEnd(),
-                TextInputColumn::make('gp_percent')->label('GP %')->rules(['required', 'numeric', 'min:0', 'max:95'])
+                TextInputColumn::make('gp_percent')->label('Markup %')->rules(['required', 'numeric', 'min:0', 'max:1000'])
                     ->inputMode('decimal')->width('5rem')
                     ->disabled(! $editable)->extraInputAttributes(['style' => 'text-align:right'])
-                    ->tooltip('Type a new GP % and press Enter. Clears any fixed sell price on the line.')
+                    ->tooltip('Type a new markup % (on cost) and press Enter. Clears any fixed sell price on the line.')
                     ->updateStateUsing(function ($state, Model $record) use ($owner, $after) {
                         PricedLineForm::repriceRecord($record, ['gp_percent' => (float) $state, 'unit_price_override' => null], $owner);
                         $after();
@@ -65,7 +65,7 @@ class PricedLinesTable
                 TextInputColumn::make('unit_price')->label('Unit sell')->rules(['required', 'numeric', 'min:0'])
                     ->inputMode('decimal')->width('6.5rem')
                     ->disabled(! $editable)->extraInputAttributes(['style' => 'text-align:right'])
-                    ->tooltip('Type a sell price to fix it; GP % is recalculated.')
+                    ->tooltip('Type a sell price to fix it; markup % is recalculated.')
                     ->updateStateUsing(function ($state, Model $record) use ($owner, $after) {
                         PricedLineForm::repriceRecord($record, ['unit_price_override' => (float) $state], $owner);
                         $after();
@@ -74,7 +74,7 @@ class PricedLinesTable
                     ->formatStateUsing(fn ($state) => (float) $state > 0 ? $rand($state) : '-'),
                 TextColumn::make('line_total')->label('Line total')->formatStateUsing($rand)->alignEnd()->weight('bold'),
                 TextColumn::make('gp_amount')->label('GP')->formatStateUsing($rand)->alignEnd()
-                    ->color(fn (Model $record) => $record->gp_percent < 20 ? 'danger' : ($record->gp_percent < 30 ? 'warning' : 'success')),
+                    ->color(fn (Model $record) => $record->gp_percent < 15 ? 'danger' : ($record->gp_percent < 20 ? 'warning' : 'success')),
                 // Detail columns, off by default (switch on with the columns icon above the table)
                 TextColumn::make('item_code')->label('Code')->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('unit_cost')->label('Item cost /u')->formatStateUsing($rand)->alignEnd()->toggleable(isToggledHiddenByDefault: true),

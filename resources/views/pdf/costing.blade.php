@@ -49,12 +49,12 @@
         <th class="num">Setup sell</th>
         <th class="num">Line sell</th>
         <th class="num">GP</th>
-        <th class="num">GP %</th>
+        <th class="num">Markup %</th>
         @if($showCommission ?? true)<th class="num">Comm.</th>@endif
     </tr></thead>
     <tbody>
     @foreach($doc->lines as $line)
-        @php($gpClass = $line->gp_percent < 20 ? 'bad' : ($line->gp_percent < 30 ? 'warn' : 'good'))
+        @php($gpClass = $line->gp_percent < 15 ? 'bad' : ($line->gp_percent < 20 ? 'warn' : 'good'))
         <tr>
             <td>
                 <b>{{ $line->item_code }}</b> {{ $line->description }}
@@ -94,6 +94,6 @@
     </tr>
     </tbody>
 </table>
-<p class="muted" style="margin-top:8px">Costs are supplier costs excl. VAT at the time of quoting. GP = line sell - total cost. GP % = GP / line sell.</p>
+<p class="muted" style="margin-top:8px">Costs are supplier costs excl. VAT at the time of quoting. GP = line sell - total cost. Markup % = GP / total cost (20% = cost x 1.20).</p>
 </body>
 </html>

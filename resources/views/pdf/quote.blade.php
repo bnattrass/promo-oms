@@ -23,7 +23,7 @@
 @endsection
 
 @section('lines')
-    @include('pdf._lines', ['lines' => $doc->lines, 'showSetup' => $doc->show_setup_separately, 'costMode' => false])
+    @include('pdf._lines', ['lines' => $doc->lines, 'showSetup' => $doc->lines->sum('setup_price') > 0, 'costMode' => false])
 @endsection
 
 @section('footer')

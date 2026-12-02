@@ -62,7 +62,7 @@
 
                     <div class="rp-stats">
                         <div><div class="rp-stat-label">GP</div><div class="rp-stat-value">{{ $money($c['gp']) }}</div></div>
-                        <div><div class="rp-stat-label">GP %</div><div class="rp-stat-value">{{ $pct($c['gp_percent']) }}</div></div>
+                        <div><div class="rp-stat-label">Markup %</div><div class="rp-stat-value">{{ $pct($c['gp_percent']) }}</div></div>
                         <div><div class="rp-stat-label">Commission</div><div class="rp-stat-value">{{ $money($c['commission']) }}</div></div>
                     </div>
 

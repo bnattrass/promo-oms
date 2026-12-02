@@ -95,7 +95,7 @@ class QuoteResource extends Resource
                 DatePicker::make('valid_until')->default(fn () => today()->addDays(Filament::getTenant()?->quote_valid_days ?: 14)),
                 DatePicker::make('required_by')->label('Customer needs it by'),
                 Toggle::make('show_images')->label('Show product images on the PDF')->default(true),
-                Radio::make('show_setup_separately')
+                Radio::make('show_setup_separately')->hidden()
                     ->label('How to show prices on the quote')
                     ->boolean(
                         trueLabel: 'Item price + setup charges shown separately',
@@ -127,7 +127,7 @@ class QuoteResource extends Resource
             $field('total', 'Total (incl VAT)'),
             $field('cost_total', 'Total cost (ex VAT)'),
             $field('gp_amount', 'GP - what we make'),
-            $field('gp_percent', 'GP %', '%'),
+            $field('gp_percent', 'Markup %', '%'),
             $field('commission_total', 'Commission')->visible(fn ($record) => \App\Support\Access::canSeeCommission($record)),
         ];
     }
@@ -146,7 +146,7 @@ class QuoteResource extends Resource
                 TextColumn::make('subtotal')->label('Sell ex VAT')->formatStateUsing(Money::formatter())->alignEnd()->sortable(),
                 TextColumn::make('gp_amount')->label('GP')->formatStateUsing(Money::formatter())->alignEnd()->sortable()
                     ->description(fn (Quote $record) => number_format((float) $record->gp_percent, 1).'%')
-                    ->color(fn (Quote $record) => $record->gp_percent < 20 ? 'danger' : ($record->gp_percent < 30 ? 'warning' : 'success')),
+                    ->color(fn (Quote $record) => $record->gp_percent < 15 ? 'danger' : ($record->gp_percent < 20 ? 'warning' : 'success')),
                 TextColumn::make('salesRep.name')->label('Rep')->toggleable(),
                 TextColumn::make('next_follow_up_at')->label('Follow up')->since()->placeholder('-')->toggleable(),
                 // Off by default - switch on with the columns icon

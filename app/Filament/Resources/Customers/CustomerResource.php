@@ -82,7 +82,7 @@ class CustomerResource extends Resource
                 TextInput::make('deposit_percent')->label('Deposit %')->numeric()->suffix('%')->default(50)
                     ->visible(fn (Get $get) => $get('payment_terms') !== PaymentTerms::ThirtyDays->value
                         && $get('payment_terms') !== PaymentTerms::ThirtyDays),
-                TextInput::make('default_gp_percent')->label('Default GP %')->numeric()->suffix('%')
+                TextInput::make('default_gp_percent')->label('Default markup %')->numeric()->suffix('%')
                     ->helperText('Leave blank to use the company default'),
             ]),
             Section::make('Addresses')->columns(2)->schema([
